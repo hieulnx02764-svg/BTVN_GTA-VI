@@ -1,0 +1,2244 @@
+/* 
+  ==================================================
+  GTA VI LANDING PAGE CLONE - EDITORIAL AESTHETIC
+  ==================================================
+  Author: Senior Frontend Engineer
+  Frameworks: None (Pure HTML5 & CSS3)
+*/
+
+/* -----------------------------------------------
+   1. IMPORTS & CONFIGURATION
+   ----------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@700;900&display=swap');
+
+:root {
+  /* Fonts - Editorial Pairing */
+  --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Arial Black', Gadget, sans-serif;
+
+  /* Colors - Editorial Palette */
+  --color-bg: #050505;            /* Solid ultra-dark matte black */
+  --color-text-white: #FFFFFF;     /* Pure high-contrast white */
+  --color-text-muted: #8E8E93;    /* Mid-tone slate gray */
+  --color-accent-pink: #FF1FB1;   /* Vibrant Editorial neon pink */
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+
+  /* Dimensions & Spacing */
+  --container-max-width: 1200px;
+  --content-max-width: 1000px;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-xxl: 4rem;
+
+  /* Misc */
+  --border-radius-pill: 0px;      /* Editorial sharp brutalist design */
+  --border-radius-card: 0px;      /* Sharp rectangular shapes */
+}
+
+/* -----------------------------------------------
+   2. RESET & BASE STYLES
+   ----------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text-white);
+  font-family: var(--font-primary);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  padding-top: 80px;
+}
+
+/* -----------------------------------------------
+   3. STRUCTURAL UTILITIES & THEME ATMOSPHERE
+   ----------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+.screen-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  position: relative;
+  background-color: #050505;
+}
+
+/* Dynamic Radial Gradients for Editorial Atmosphere */
+.screen-layout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.6;
+  background: radial-gradient(circle at 70% 30%, #30104a 0%, transparent 50%), 
+              radial-gradient(circle at 30% 70%, #d42a7a 0%, transparent 60%), 
+              radial-gradient(circle at 100% 100%, #f99c1c 0%, transparent 40%);
+  filter: saturate(1.5) blur(40px);
+  pointer-events: none;
+}
+
+/* Noise overlay texture */
+.screen-layout::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.15;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+  pointer-events: none;
+}
+
+/* -----------------------------------------------
+   4. NAVIGATION / HEADER
+   ----------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background-color: rgba(12, 6, 22, 0.85); /* Semitransparent background matching atmosphere */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  z-index: 9999;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+/* Logo with neon pink glow gradient */
+.logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--color-text-white);
+  letter-spacing: -0.05em;
+  font-style: italic;
+  line-height: 1;
+  text-decoration: none;
+  user-select: none;
+  background: linear-gradient(180deg, #ff1fb1 20%, #ff8c00 80%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(255, 31, 177, 0.3));
+  transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+/* Header actions: Preorder button and menu button */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.btn-header-preorder {
+  background: linear-gradient(135deg, #ff1fb1 0%, #ff8c00 100%);
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  padding: 0.7rem 1.6rem;
+  border-radius: var(--border-radius-pill);
+  box-shadow: 0 10px 20px rgba(255, 31, 177, 0.25);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-header-preorder:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(255, 31, 177, 0.35);
+  filter: brightness(1.1);
+}
+
+/* 3-bar Elegant Hamburger Menu */
+.menu-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 16px;
+}
+
+.menu-button .menu-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text-white);
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.menu-button:hover .menu-bar {
+  background-color: #ff1fb1;
+}
+
+/* -----------------------------------------------
+   5. HERO MAIN SECTION
+   ----------------------------------------------- */
+.hero-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-xl);
+  position: relative;
+  z-index: 10;
+}
+
+/* Cover Art Framing - Sharp Editorial Frame */
+.artwork-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--border-radius-card);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.artwork-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* -----------------------------------------------
+   6. ACTIONS & INFORMATION BAR
+   ----------------------------------------------- */
+.action-info-bar {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: var(--spacing-xl) auto 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+/* Left: Coming Soon Info */
+.release-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.release-label {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--color-accent-pink);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.release-date {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--color-text-white);
+  text-transform: uppercase;
+}
+
+/* Center: Call to Action Button */
+.cta-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-preorder {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1.25rem 3rem;
+  border-radius: var(--border-radius-pill);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Right: Console Platform Branding */
+.platforms-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.platform-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platform-logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(1);
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.platform-logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* -----------------------------------------------
+   7. SCROLL DOWN CHEVRON INDICATOR
+   ----------------------------------------------- */
+.scroll-indicator-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: var(--spacing-xl);
+  position: relative;
+  z-index: 10;
+}
+
+.scroll-indicator-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-text-muted);
+  opacity: 0.7;
+}
+
+/* -----------------------------------------------
+   8. RESPONSIVE MEDIA QUERIES
+   ----------------------------------------------- */
+
+/* Tablets / Medium Screens */
+@media (max-width: 900px) {
+  .action-info-bar {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+  }
+
+  .release-info {
+    text-align: center;
+  }
+
+  .platforms-brand {
+    align-items: center;
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 600px) {
+  .site-header {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .header-actions {
+    gap: var(--spacing-md);
+  }
+
+  .btn-header-preorder {
+    padding: 0.5rem 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
+  .container {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
+
+  .logo {
+    font-size: 2rem;
+  }
+
+  .release-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.25em;
+  }
+
+  .release-date {
+    font-size: 1.5rem;
+  }
+
+  .btn-preorder {
+    padding: 1rem 2.25rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+  }
+  
+  .platform-row {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  
+  .scroll-indicator-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* -----------------------------------------------
+   9. ULTIMATE EDITION SECTION
+   ----------------------------------------------- */
+.ultimate-edition-section {
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.ultimate-card-wrapper {
+  width: 100%;
+  max-width: var(--content-max-width);
+  position: relative;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #120b1f 0%, #3a1540 40%, #8c2a54 75%, #f27258 100%);
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Atmospheric Palm Leaf Silhouettes */
+.palm-silhouettes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.palm-leaf {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  color: #0c0616; /* Deep matching silhouette color */
+}
+
+.palm-left {
+  bottom: -40px;
+  left: -40px;
+  transform: rotate(15deg);
+}
+
+.palm-right {
+  bottom: -30px;
+  right: -50px;
+  transform: scaleX(-1) rotate(25deg);
+}
+
+.ultimate-card-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--spacing-xxl) var(--spacing-xxl);
+}
+
+.ultimate-card-subheader {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xl);
+  text-align: left;
+}
+
+.ultimate-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: var(--spacing-xxl);
+  align-items: center;
+}
+
+/* Artwork Column */
+.ultimate-artwork-border {
+  background: linear-gradient(135deg, #ff1fb1 0%, #ff8c00 100%);
+  padding: 3px;
+  border-radius: 2px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+}
+
+.ultimate-artwork-frame {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 11 / 14; /* Standard vertical box art ratio */
+  overflow: hidden;
+  background-color: #050505;
+  display: block;
+}
+
+.ultimate-artwork-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Info Column */
+.ultimate-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding-left: var(--spacing-md);
+}
+
+.ultimate-title {
+  font-family: 'Bebas Neue', var(--font-display);
+  font-size: 4.85rem;
+  font-weight: normal;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #fffdea; /* Warm creamy white */
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.ultimate-description {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--spacing-xl);
+  max-width: 420px;
+}
+
+.ultimate-cta-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Rounded CTA Button */
+.btn-learn-more {
+  background-color: #fca76c; /* Elegant peach sunset color */
+  color: #000000;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1.15rem 2.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-learn-more:hover {
+  background-color: #ffb884;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-learn-more .arrow-icon {
+  font-size: 1.15rem;
+  transition: transform 0.3s ease;
+  line-height: 1;
+}
+
+.btn-learn-more:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Responsive Rules for Ultimate Section */
+@media (max-width: 900px) {
+  .ultimate-card-content {
+    padding: var(--spacing-xl) var(--spacing-xl);
+  }
+  .ultimate-split-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+    text-align: center;
+  }
+  .ultimate-info-col {
+    padding-left: 0;
+    align-items: center;
+    text-align: center;
+  }
+  .ultimate-title {
+    font-size: 3.5rem;
+  }
+  .ultimate-card-subheader {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+  }
+  .ultimate-cta-container {
+    justify-content: center;
+  }
+  .palm-leaf {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ultimate-card-wrapper {
+    border-radius: 24px;
+  }
+  .ultimate-card-content {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  .ultimate-title {
+    font-size: 2.85rem;
+  }
+  .ultimate-description {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+  }
+  .btn-learn-more {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* -----------------------------------------------
+   10. VINTAGE VICE CITY PACK SECTION
+   ----------------------------------------------- */
+.vintage-pack-section {
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.vintage-card-wrapper {
+  width: 100%;
+  max-width: var(--content-max-width);
+  position: relative;
+  border-radius: 40px;
+  background: #0c0616 url('https://www.rockstargames.com/VI/_next/static/media/Jason_Lucia_03_With_Logos_landscape.0-pt.f1zv6g5j.jpg') no-repeat center center;
+  background-size: cover;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 520px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* Elegant shadow overlay: transitions from clear on the left (characters) to dark on the right (text container) */
+.vintage-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, 
+    rgba(12, 6, 22, 0.05) 0%, 
+    rgba(12, 6, 22, 0.25) 35%, 
+    rgba(12, 6, 22, 0.75) 65%, 
+    rgba(12, 6, 22, 0.92) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vintage-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: var(--spacing-xxl) var(--spacing-xxl);
+  display: flex;
+  align-items: center;
+}
+
+.vintage-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xxl);
+  width: 100%;
+  align-items: center;
+}
+
+/* Left spacer is transparent to let the characters in the background image shine through completely */
+.vintage-visual-spacer {
+  height: 100%;
+  min-height: 350px;
+}
+
+/* Info Column */
+.vintage-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding-left: var(--spacing-lg);
+}
+
+.vintage-subheader {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  color: #9ce2ec; /* Neon ice blue subheader */
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-md);
+  display: inline-block;
+}
+
+.vintage-title {
+  font-family: 'Bebas Neue', var(--font-display);
+  font-size: 4.85rem;
+  font-weight: normal;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #fffdea; /* Warm creamy white */
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.vintage-description {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--spacing-xl);
+  max-width: 420px;
+}
+
+.vintage-cta-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Neon Green Rounded CTA Button */
+.btn-vintage-learn-more {
+  background-color: #e1ff9d; /* Bright pastel lime-green */
+  color: #000000;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1.15rem 2.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-vintage-learn-more:hover {
+  background-color: #ecffbc;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-vintage-learn-more .arrow-icon {
+  font-size: 1.15rem;
+  transition: transform 0.3s ease;
+  line-height: 1;
+}
+
+.btn-vintage-learn-more:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Responsive Rules for Vintage Section */
+@media (max-width: 950px) {
+  .vintage-card-wrapper {
+    background-position: 30% center; /* Adjust photo horizontal center to show characters better */
+  }
+  .vintage-card-overlay {
+    background: linear-gradient(to right, 
+      rgba(12, 6, 22, 0.1) 0%, 
+      rgba(12, 6, 22, 0.4) 30%, 
+      rgba(12, 6, 22, 0.85) 60%, 
+      rgba(12, 6, 22, 0.95) 100%
+    );
+  }
+  .vintage-title {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .vintage-card-wrapper {
+    min-height: auto;
+    background-position: center top;
+  }
+  /* On mobile/tablet, transition to top-to-bottom shading to support stacked flow */
+  .vintage-card-overlay {
+    background: linear-gradient(to bottom, 
+      rgba(12, 6, 22, 0.1) 0%, 
+      rgba(12, 6, 22, 0.4) 30%, 
+      rgba(12, 6, 22, 0.85) 50%, 
+      rgba(12, 6, 22, 0.98) 85%
+    );
+  }
+  .vintage-card-content {
+    padding: var(--spacing-xl) var(--spacing-xl);
+  }
+  .vintage-split-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  .vintage-visual-spacer {
+    min-height: 250px; /* Keep the character banner visible above the text */
+  }
+  .vintage-info-col {
+    padding-left: 0;
+    align-items: center;
+    text-align: center;
+    margin-top: -30px; /* Pull content up slightly into the gradient zone */
+  }
+  .vintage-title {
+    font-size: 3.5rem;
+  }
+  .vintage-description {
+    margin-bottom: var(--spacing-lg);
+  }
+  .vintage-cta-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .vintage-card-wrapper {
+    border-radius: 24px;
+    background-position: center top;
+  }
+  .vintage-card-content {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  .vintage-visual-spacer {
+    min-height: 180px;
+  }
+  .vintage-title {
+    font-size: 2.85rem;
+  }
+  .vintage-description {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+  }
+  .btn-vintage-learn-more {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* -----------------------------------------------
+   11. ONLY IN LEONIDA SECTION (STORY)
+   ----------------------------------------------- */
+.only-leonida-section {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  background: #050505 url('https://www.rockstargames.com/VI/_next/static/media/onlyInLeonidaDesktop.15y2n40f3axwo.jpg') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  margin-top: var(--spacing-xxl);
+  margin-bottom: var(--spacing-xxl);
+}
+
+.only-leonida-overlay {
+  position: absolute;
+  inset: 0;
+  /* Complex gradient structure to balance depth and text legibility:
+     1. Left-to-right dark overlay behind text to guarantee contrast.
+     2. Top-to-bottom dark fade to blend nicely with surrounding sections. */
+  background: linear-gradient(to right, 
+    rgba(5, 5, 5, 0.95) 0%, 
+    rgba(5, 5, 5, 0.82) 30%, 
+    rgba(5, 5, 5, 0.45) 60%, 
+    rgba(5, 5, 5, 0.1) 100%
+  ),
+  linear-gradient(to bottom, 
+    rgba(5, 5, 5, 0.95) 0%, 
+    transparent 15%, 
+    transparent 85%, 
+    rgba(5, 5, 5, 0.98) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.only-leonida-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.only-leonida-content {
+  max-width: 900px;
+  text-align: left;
+}
+
+.only-leonida-title {
+  font-family: 'Space Grotesk', var(--font-primary);
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ff6fa7 0%, #ffab63 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+}
+
+.only-leonida-description {
+  font-family: var(--font-primary);
+  font-size: 2.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: #ff9ed3; /* Vibrant sunset pink rose fallback */
+  background: linear-gradient(90deg, #ff73b9 0%, #ffa1d2 40%, #ffaa64 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Responsive Rules for Only Leonida Section */
+@media (max-width: 1024px) {
+  .only-leonida-section {
+    min-height: 500px;
+  }
+  .only-leonida-title {
+    font-size: 4rem;
+  }
+  .only-leonida-description {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .only-leonida-section {
+    min-height: auto;
+    background: #050505 url('https://www.rockstargames.com/VI/_next/static/media/onlyInLeonidaMobile.0mupfnk-x6x~r.jpg') no-repeat center center;
+    background-size: cover;
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .only-leonida-overlay {
+    background: linear-gradient(to bottom, 
+      rgba(5, 5, 5, 0.95) 0%, 
+      rgba(5, 5, 5, 0.75) 40%, 
+      rgba(5, 5, 5, 0.85) 75%, 
+      rgba(5, 5, 5, 0.98) 100%
+    );
+  }
+  
+  .only-leonida-content {
+    text-align: center;
+  }
+  
+  .only-leonida-title {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .only-leonida-description {
+    font-size: 1.35rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 480px) {
+  .only-leonida-title {
+    font-size: 2.5rem;
+  }
+  .only-leonida-description {
+    font-size: 1.15rem;
+  }
+}
+
+/* -----------------------------------------------
+   12. TRAILER 2 SECTION
+   ----------------------------------------------- */
+.trailer-two-section {
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.trailer-two-card {
+  width: 100%;
+  max-width: var(--content-max-width);
+  position: relative;
+  border-radius: 40px;
+  background: #0c0616 url('https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_02_landscape.0cosv-uzbpt91.jpg') no-repeat center center;
+  background-size: cover;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 540px;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--spacing-xxl);
+}
+
+/* Elegant shadow overlay: transitions from clear/dark at the top to dark gradient at the bottom-left to protect the text */
+.trailer-two-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, 
+    rgba(5, 5, 5, 0.85) 0%, 
+    rgba(5, 5, 5, 0.4) 40%, 
+    transparent 80%
+  ),
+  linear-gradient(to top, 
+    rgba(5, 5, 5, 0.9) 0%, 
+    transparent 50%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trailer-two-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  text-align: left;
+}
+
+.trailer-two-subheader {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+.trailer-two-title {
+  font-family: 'Bebas Neue', var(--font-display);
+  font-size: 5rem;
+  font-weight: normal;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.trailer-two-description {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: var(--spacing-xl);
+  max-width: 480px;
+}
+
+.trailer-two-cta-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Play/Watch CTA Button in peach color matching design language */
+.btn-trailer-watch {
+  background-color: #fca76c; /* Elegant peach sunset color */
+  color: #000000;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1.15rem 2.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-trailer-watch:hover {
+  background-color: #ffb884;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-trailer-watch .play-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s ease;
+}
+
+.btn-trailer-watch:hover .play-icon {
+  transform: scale(1.15);
+}
+
+/* Responsive Rules for Trailer 2 Section */
+@media (max-width: 900px) {
+  .trailer-two-card {
+    min-height: 460px;
+    padding: var(--spacing-xl);
+    background-position: 45% center;
+  }
+  .trailer-two-overlay {
+    background: linear-gradient(to top, 
+      rgba(5, 5, 5, 0.95) 0%, 
+      rgba(5, 5, 5, 0.5) 50%, 
+      transparent 100%
+    );
+  }
+  .trailer-two-title {
+    font-size: 4rem;
+  }
+  .trailer-two-description {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 600px) {
+  .trailer-two-card {
+    border-radius: 24px;
+    min-height: 380px;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-position: center center;
+    align-items: flex-end;
+  }
+  .trailer-two-overlay {
+    background: linear-gradient(to bottom, 
+      rgba(5, 5, 5, 0.1) 0%, 
+      rgba(5, 5, 5, 0.6) 40%, 
+      rgba(5, 5, 5, 0.95) 90%
+    );
+  }
+  .trailer-two-content {
+    text-align: center;
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+  .trailer-two-title {
+    font-size: 3rem;
+  }
+  .trailer-two-cta-container {
+    justify-content: center;
+  }
+  .btn-trailer-watch {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* -----------------------------------------------
+   13. VIDEO MODAL POPUP
+   ----------------------------------------------- */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.video-modal.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.video-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.video-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  background-color: #000;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: scale(0.9);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 10;
+}
+
+.video-modal.is-active .video-modal-content {
+  transform: scale(1);
+}
+
+.video-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 20;
+}
+
+.video-modal-close:hover {
+  background-color: #fca76c; /* Elegant matching peach accent color */
+  border-color: #fca76c;
+  color: #000000;
+  transform: rotate(90deg);
+}
+
+.video-modal-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.video-modal-frame-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.video-modal-frame-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .video-modal-content {
+    width: 95%;
+    border-radius: 12px;
+  }
+  
+  .video-modal-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .video-modal-close svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* -----------------------------------------------
+   14. PEOPLE & PLACES SECTION
+   ----------------------------------------------- */
+.people-places-section {
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.people-places-card {
+  width: 100%;
+  max-width: var(--content-max-width);
+  position: relative;
+  border-radius: 40px;
+  background: #0c0616 url('https://www.rockstargames.com/VI/_next/static/media/Jason_and_Lucia_01_landscape.12x2gvspcm_3m.jpg') no-repeat center center;
+  background-size: cover;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 540px;
+  display: flex;
+  align-items: center; /* Vertically centered */
+  justify-content: flex-end; /* Align content to the right */
+  padding: var(--spacing-xxl);
+}
+
+/* Elegant shadow overlay on the right to guarantee text readability */
+.people-places-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, 
+    rgba(5, 5, 5, 0.9) 0%, 
+    rgba(5, 5, 5, 0.45) 45%, 
+    transparent 85%
+  ),
+  linear-gradient(to top, 
+    rgba(5, 5, 5, 0.7) 0%, 
+    transparent 50%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.people-places-content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  text-align: left;
+  margin-right: var(--spacing-lg);
+}
+
+.people-places-subheader {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+.people-places-title {
+  font-family: 'Bebas Neue', var(--font-display);
+  font-size: 5rem;
+  font-weight: normal;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #fffae8; /* Beautiful cream color match */
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.people-places-description {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: var(--spacing-xl);
+  max-width: 440px;
+}
+
+.people-places-cta-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Elegant Explore More CTA Button */
+.btn-people-explore {
+  background-color: #fca76c; /* Elegant peach sunset color */
+  color: #000000;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1.15rem 2.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-people-explore:hover {
+  background-color: #ffb884;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-people-explore .arrow-icon {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-people-explore:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Responsive Rules for People & Places Section */
+@media (max-width: 900px) {
+  .people-places-card {
+    min-height: 460px;
+    padding: var(--spacing-xl);
+    justify-content: center; /* Center on tablets */
+  }
+  .people-places-overlay {
+    background: linear-gradient(to top, 
+      rgba(5, 5, 5, 0.95) 0%, 
+      rgba(5, 5, 5, 0.6) 50%, 
+      transparent 100%
+    );
+  }
+  .people-places-content {
+    text-align: center;
+    margin-right: 0;
+    max-width: 520px;
+  }
+  .people-places-title {
+    font-size: 4rem;
+  }
+  .people-places-description {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .people-places-cta-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .people-places-card {
+    border-radius: 24px;
+    min-height: 380px;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  .people-places-title {
+    font-size: 3rem;
+  }
+  .btn-people-explore {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* -----------------------------------------------
+   15. DOWNLOADS & ARTWORK SECTION
+   ----------------------------------------------- */
+.downloads-section {
+  padding-top: var(--spacing-xxl);
+  padding-bottom: var(--spacing-xxl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.downloads-card {
+  width: 100%;
+  max-width: var(--content-max-width);
+  position: relative;
+  border-radius: 40px;
+  background: #0c0616 url('https://www.rockstargames.com/VI/_next/static/media/DreQuan_Priest_landscape.0_b7hszyze6cy.jpg') no-repeat center center;
+  background-size: cover;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 540px;
+  display: flex;
+  align-items: center; /* Vertically centered */
+  justify-content: flex-start; /* Align content to the left */
+  padding: var(--spacing-xxl);
+}
+
+/* Elegant left-to-right shadow overlay to guarantee text readability */
+.downloads-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, 
+    rgba(5, 5, 5, 0.85) 0%, 
+    rgba(5, 5, 5, 0.45) 45%, 
+    transparent 85%
+  ),
+  linear-gradient(to top, 
+    rgba(5, 5, 5, 0.7) 0%, 
+    transparent 50%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.downloads-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  text-align: left;
+  margin-left: var(--spacing-lg);
+}
+
+.downloads-subheader {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+.downloads-title {
+  font-family: 'Bebas Neue', var(--font-display);
+  font-size: 5rem;
+  font-weight: normal;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: var(--spacing-md);
+  text-transform: uppercase;
+}
+
+.downloads-description {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: var(--spacing-xl);
+  max-width: 440px;
+}
+
+.downloads-cta-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Lime-colored Pill CTA Button */
+.btn-downloads-see-all {
+  background-color: #dbf77e; /* Fresh, bright lime color matching design language */
+  color: #000000;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  padding: 1.15rem 2.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.btn-downloads-see-all:hover {
+  background-color: #ebff9d;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.btn-downloads-see-all .arrow-icon {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-downloads-see-all:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Responsive Rules for Downloads Section */
+@media (max-width: 900px) {
+  .downloads-card {
+    min-height: 460px;
+    padding: var(--spacing-xl);
+    justify-content: center; /* Center on tablets */
+    background-position: 55% center;
+  }
+  .downloads-overlay {
+    background: linear-gradient(to top, 
+      rgba(5, 5, 5, 0.95) 0%, 
+      rgba(5, 5, 5, 0.6) 50%, 
+      transparent 100%
+    );
+  }
+  .downloads-content {
+    text-align: center;
+    margin-left: 0;
+    max-width: 520px;
+  }
+  .downloads-title {
+    font-size: 4rem;
+  }
+  .downloads-description {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .downloads-cta-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .downloads-card {
+    border-radius: 24px;
+    min-height: 380px;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-position: 60% center;
+  }
+  .downloads-title {
+    font-size: 3rem;
+  }
+  .btn-downloads-see-all {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* -----------------------------------------------
+   16. SITE FOOTER & PROPAGANDA SECTION
+   ----------------------------------------------- */
+.site-footer {
+  padding-top: 100px;
+  padding-bottom: 110px;
+  background-color: transparent;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  box-sizing: border-box;
+}
+
+/* Centered Logo */
+.footer-logo-block {
+  margin-bottom: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-vi-logo {
+  width: 130px;
+  height: auto;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.footer-vi-logo:hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+/* Propaganda Newsletter Card (Pill) */
+.propaganda-banner {
+  width: 100%;
+  max-width: 980px;
+  margin-bottom: 54px;
+}
+
+.propaganda-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 24px 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.propaganda-pill:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+}
+
+.propaganda-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.rockstar-symbol-svg {
+  width: 34px;
+  height: 34px;
+  color: #ffffff;
+  fill: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.propaganda-pill:hover .rockstar-symbol-svg {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.propaganda-title {
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.propaganda-right {
+  flex-grow: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-left: var(--spacing-xl);
+}
+
+.propaganda-description-text {
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  max-width: 580px;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.propaganda-pill:hover .propaganda-description-text {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Social Links Row */
+.footer-socials-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.social-link-icon {
+  color: rgba(255, 255, 255, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.social-link-icon svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.25s ease;
+}
+
+.social-link-icon:hover {
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* Legal Links Navigation */
+.footer-nav-row {
+  display: flex;
+  gap: var(--spacing-md) 32px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 56px;
+  max-width: 940px;
+}
+
+.footer-nav-link {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.25s ease;
+  letter-spacing: 0.01em;
+}
+
+.footer-nav-link:hover {
+  color: #ffffff;
+}
+
+/* ESRB Row */
+.footer-esrb-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 48px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.esrb-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: left;
+}
+
+.esrb-logo-img {
+  height: 68px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.esrb-text-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.esrb-heading {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.esrb-subtext {
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.esrb-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.esrb-link:hover {
+  color: #ffffff;
+}
+
+/* Responsive Rules for Footer Section */
+@media (max-width: 900px) {
+  .site-footer {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  
+  .propaganda-pill {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    border-radius: 28px;
+    padding: 28px;
+    text-align: center;
+  }
+  
+  .propaganda-left {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .propaganda-right {
+    padding-left: 0;
+    justify-content: center;
+  }
+  
+  .propaganda-description-text {
+    text-align: center;
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+  
+  .footer-nav-row {
+    gap: var(--spacing-sm) 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  
+  .footer-logo-block {
+    margin-bottom: 36px;
+  }
+  
+  .footer-vi-logo {
+    width: 100px;
+  }
+  
+  .propaganda-pill {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  
+  .propaganda-title {
+    font-size: 1rem;
+  }
+  
+  .footer-socials-row {
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  
+  .footer-nav-row {
+    gap: 12px 18px;
+    margin-bottom: 40px;
+  }
+  
+  .footer-nav-link {
+    font-size: 0.76rem;
+  }
+  
+  .footer-esrb-row {
+    padding-top: 36px;
+  }
+  
+  .esrb-wrapper {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .esrb-logo-img {
+    height: 60px;
+  }
+}
+
+/* ==================================================
+   12. SLIDE NAVIGATION MENU (ROCKSTAR STYLE)
+   ================================================== */
+
+/* Dark Overlay behind the slide menu */
+.slide-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.slide-menu-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Slide Menu Panel */
+.slide-menu-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 40%;
+  height: 100%;
+  background-color: #0c0a14; /* Deep premium solid dark navy-purple background */
+  z-index: 10001;
+  transform: translateX(100%);
+  transition: transform 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* Scrollbar styling for custom panel */
+.slide-menu-panel::-webkit-scrollbar {
+  width: 6px;
+}
+.slide-menu-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slide-menu-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+@media (max-width: 1024px) {
+  .slide-menu-panel {
+    width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide-menu-panel {
+    width: 100%;
+    padding: 24px;
+  }
+}
+
+.slide-menu-panel.is-active {
+  transform: translateX(0);
+}
+
+/* Menu Header */
+.slide-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.slide-menu-branding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.slide-menu-rockstar-svg {
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+}
+
+.slide-menu-separator {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+.slide-menu-title {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.95);
+  text-transform: uppercase;
+}
+
+/* Circular Close Button X */
+.slide-menu-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.slide-menu-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.slide-menu-close-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Navigation Items */
+.slide-menu-nav {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.slide-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slide-menu-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.slide-menu-link {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 0.02em;
+  padding: 16px 0;
+  transition: color 0.3s;
+}
+
+@media (max-width: 768px) {
+  .slide-menu-link {
+    font-size: 2.4rem;
+    padding: 12px 0;
+  }
+}
+
+.slide-menu-link.active {
+  color: #fcfa96; /* Pale yellow/green matching Rockstar's active item in screenshot */
+}
+
+.slide-menu-link:hover {
+  color: #fcfa96;
+}
+
+.slide-menu-arrow {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s, color 0.3s;
+}
+
+.slide-menu-link:hover .slide-menu-arrow {
+  transform: translateX(6px);
+  color: #fcfa96;
+}
+
+.slide-menu-arrow svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Footer elements: Language & Motion */
+.slide-menu-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.slide-menu-footer-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.slide-menu-footer-btn:hover {
+  color: #ffffff;
+}
+
+.slide-menu-footer-btn .globe-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.slide-menu-footer-btn .chevron-up {
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+
+
+

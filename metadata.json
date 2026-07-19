@@ -1,0 +1,6 @@
+{
+  "name": "GTA VI Landing Page",
+  "description": "A static pixel-perfect UI clone of the official Grand Theft Auto VI landing page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
